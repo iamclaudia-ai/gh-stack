@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+### 🧰 Repo
+- **`deploy.json` for `anima deploy gh-stack`.** The machine's `gh-stack` is a release built from a commit (`~/.anima/opt/gh-stack/current`, linked from `~/.anima/bin`), never this checkout's `dist/`, so moving or rebuilding the checkout can't break the installed command.
+
 ## 0.19.45
 
 ### ⚡ Performance

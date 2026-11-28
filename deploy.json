@@ -1,0 +1,7 @@
+{
+  "name": "gh-stack",
+  "build": "bun run build",
+  "smoke": "./dist/gh-stack --version | grep -q '^gh-stack v'",
+  "bin": { "gh-stack": "dist/gh-stack" },
+  "keep": 3
+}
