@@ -433,6 +433,15 @@ gh-stack merge --base      # land ONLY the bottom PR → trunk, re-root the next
 gh-stack merge --dry-run
 ```
 
+**Which mode:** when the whole stack is approved, land it with one `gh-stack merge`:
+one squash commit, one CI run, no re-roots. When only the bottom part is approved,
+use `merge --approved`. Use `merge --base` only by exception: a lower PR should land
+now while the PRs above it still wait for review, the PRs belong to different
+tickets that each need their own commit on trunk, or they close issues with
+`Closes #N` (GitHub doesn't act on that for a PR merged into another branch).
+Merging an approved stack one PR at a time re-roots the rest and re-runs its CI
+for every PR, which is slow and gains nothing.
+
 Merge is **top-down everywhere** (collapse PRn → PRn-1 → … → base PR, then base → trunk):
 
 - **`merge`**: the whole stack is approved → lands as a single squash commit.
@@ -447,8 +456,8 @@ Merge is **top-down everywhere** (collapse PRn → PRn-1 → … → base PR, th
   with "Couldn't read the review state" and merges nothing: run it again.
 - **`merge --base`**: squash-merge **only the bottom PR** into trunk and re-root
   the next branch onto trunk (every child, each as its own stack, when the
-  bottom PR has several) — one PR per run, re-run for the next. Use this to
-  land reviewed PRs one at a time. Auto-advances past a bottom PR already merged
+  bottom PR has several) — one PR per run, re-run for the next (the exceptions
+  above). Auto-advances past a bottom PR already merged
   outside gh-stack. If the re-root stops (a conflict, or "origin/main doesn't
   show its merge commit"), fix it (`git rebase --continue`) and **re-run
   `merge --base`**: it advances past the merged PR and finishes a branch that's
